@@ -1,0 +1,213 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+using namespace std;
+
+int main() {
+    int seat[3][4][6] = { 0 };   // 3구역, 각 구역 4행 6열
+    int menu;
+
+    int totalAdult = 0;//성인 인원
+    int totalChild = 0;//유아 인원
+
+    while (true) {
+        cout << "\n** 비행기 예약 시스템 **\n";
+        cout << "1. 좌석 예약\n";
+        cout << "2. 좌석 변경\n";
+        cout << "3. 프로그램 종료\n";
+        cout << "번호를 입력하세요: ";
+        cin >> menu;
+
+        switch (menu) {
+
+        case 1: {   // 좌석 예약
+
+            for (int area = 0; area < 3; area++) {   //구역
+                cout << "\n" << "1 2 3   4 5 6" << "  (" << area + 1 << "구역" << ")\n";
+                cout << "----------------------\n";
+                for (int i = 0; i < 4; i++) { //열
+                    for (int j = 0; j < 6; j++) {//행
+                        cout << seat[area][i][j] << " ";
+                        if (j == 2)//중간 좌석 띄우기
+                            cout << "  ";
+                    }
+                    cout << endl;
+                }
+                cout << "----------------------";
+            }
+
+            int adult, child;
+            cout << "\n\n성인(50000원): ";
+            cin >> adult;
+            cout << "\n유아(40000원): ";
+            cin >> child;
+
+            int people = adult + child;
+
+            for (int k = 0; k < people; k++) {
+                int area, x, y;
+
+                cout << "\n어떤 구역을 예약 하시겠습니까?\n";
+                cin >> area;
+
+                area--;   // 배열은 0부터이므로 1씩 줄어야 원하는 결과가 나온다.
+
+                if (area < 0 || area >= 3) {
+                    cout << "예약 가능한 구역이 아닙니다.\n";
+                    k--;
+                    continue;
+                }
+
+                cout << "몇 열, 몇 번째 좌석을 예약하시겠습니까?\n";
+                cin >> y >> x;
+
+                x--;
+                y--;
+
+                if (x < 0 || x >= 4 || y < 0 || y >= 6) {
+                    cout << "예약가능한 좌석이 아닙니다.\n";
+                    k--;
+                    continue;
+                }
+
+                if (seat[area][x][y] == 1) {
+                    cout << "이미 예약되었습니다. 다른 좌석을 선택하세요\n";
+                    k--;
+                    continue;
+                }
+
+                else
+                    cout << "예약되었습니다.\n";
+
+                seat[area][x][y] = 1;
+            }
+
+            totalAdult += adult;
+            totalChild += child;
+
+            
+
+
+            for (int area = 0; area < 3; area++) {
+                cout << "\n" << "1 2 3   4 5 6" << "  (" << area + 1 << "구역" << ")\n";
+                cout << "----------------------\n";
+                for (int i = 0; i < 4; i++) {
+                    for (int j = 0; j < 6; j++) {
+                        cout << seat[area][i][j] << " ";
+                        if (j == 2)
+                            cout << "  ";
+                    }
+                    cout << endl;
+                }
+                cout << "----------------------";
+            }
+
+            break;
+        }
+
+        case 2: {   // 좌석 변경
+
+            for (int area = 0; area < 3; area++) {
+                cout << "\n" << "1 2 3   4 5 6" << "  (" << area + 1 << "구역" << ")\n";
+                cout << "----------------------\n";
+                for (int i = 0; i < 4; i++) {
+                    for (int j = 0; j < 6; j++) {
+                        cout << seat[area][i][j] << " ";
+                        if (j == 2)
+                            cout << "  ";
+                    }
+                    cout << endl;
+                }
+                cout << "----------------------";
+            }
+
+            int changeCount;
+            cout << "\n바꿀 좌석의 갯수를 입력하세요: ";
+            cin >> changeCount;
+
+            for (int k = 0; k < changeCount; k++) {
+                int oldArea, oldX, oldY;
+                int newArea, newX, newY;
+
+                cout << "현재 좌석과 바꿀 좌석을 입력하세요: \n";
+                cout << "현재 좌석(H구역, N열, M번째): ";
+                cin >> oldArea >> oldY >> oldX;
+
+                oldArea--;
+                oldX--;
+                oldY--;
+
+                if (oldArea < 0 || oldArea >= 3 || oldX < 0 || oldX >= 4 || oldY < 0 || oldY >= 6) {
+                    cout << "좌석 번호를 다시 입력해주세요.\n";
+                    k--;
+                    continue;
+                }
+
+                if (seat[oldArea][oldX][oldY] == 0) {
+                    cout << "현재 좌석이 틀렸습니다. 다시 입력해주세요.\n";
+                    k--;
+                    continue;
+                }
+
+                cout << "변경 좌석(H구역, N열, M번째): ";
+                cin >> newArea >> newY >> newX;
+
+                newArea--;
+                newX--;
+                newY--;
+
+                if (newArea < 0 || newArea >= 3 || newX < 0 || newX >= 4 || newY < 0 || newY >= 6) {
+                    cout << "좌석 번호를 다시 입력하세요.\n";
+                    k--;
+                    continue;
+                }
+
+                
+                if (oldArea == newArea && oldX == newX && oldY == newY) {
+                    cout << "똑같은 좌석입니다. 다른 좌석을 선택하세요.\n";
+                    k--;
+                    continue;
+                }
+
+                if (seat[newArea][newX][newY] == seat[oldArea][oldX][oldY]) {
+                    cout << "이미 예약되었습니다. 다른 좌석을 선택하세요.\n";
+                    k--;
+                    continue;
+                }
+                cout << "변경되었습니다.\n";
+                seat[oldArea][oldX][oldY] = 0;
+                seat[newArea][newX][newY] = 1;
+            }
+
+
+            for (int area = 0; area < 3; area++) {
+                cout << "\n" << "1 2 3   4 5 6" << "  (" << area + 1 << "구역" << ")\n";
+                cout << "----------------------\n";
+                for (int i = 0; i < 4; i++) {
+                    for (int j = 0; j < 6; j++) {
+                        cout << seat[area][i][j] << " ";
+                        if (j == 2)
+                            cout << "  ";
+                    }
+                    cout << endl;
+                }
+                cout << "----------------------";
+            }
+
+            break;
+        }
+
+        case 3: {   // 종료
+            int totalPrice = totalAdult * 50000 + totalChild * 40000;
+
+            cout << "총" << totalPrice << "원 입니다.\n";
+
+            return 0;
+        }
+
+        default:
+            cout << "잘못된 입력입니다.\n";
+        }
+    }
+
+    return 0;
+}
